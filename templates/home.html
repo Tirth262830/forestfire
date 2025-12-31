@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FWI Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        input {
+            width: 250px;
+            padding: 6px;
+            margin: 5px 0;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FWI Prediction</h1>
+
+<form action="/predictdata" method="POST">
+    <input type="number" step="any" name="Temperature" placeholder="Temperature" required><br>
+    <input type="number" step="any" name="RH" placeholder="RH" required><br>
+    <input type="number" step="any" name="Ws" placeholder="Ws" required><br>
+    <input type="number" step="any" name="Rain" placeholder="Rain" required><br>
+    <input type="number" step="any" name="FFMC" placeholder="FFMC" required><br>
+    <input type="number" step="any" name="DMC" placeholder="DMC" required><br>
+    <input type="number" step="any" name="ISI" placeholder="ISI" required><br>
+    <input type="number" step="any" name="Classes" placeholder="Classes" required><br>
+    <input type="number" step="any" name="Region" placeholder="Region" required><br>
+    <input type="number" step="any" name="DC" placeholder="DC" required><br>
+    <input type="number" step="any" name="BUI" placeholder="BUI" required><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if result %}
+    <h2>THE FWI prediction is {{ result }}</h2>
+{% endif %}
+
+</body>
+</html>
